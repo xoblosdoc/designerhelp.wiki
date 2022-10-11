@@ -90,7 +90,7 @@
         {
             "code": "BK-San-00003",
             "ISBN": "XXX-X-XXXXXX-XX-2",
-            "name": "かんたんWord時点",
+            "name": "かんたんWord辞典",
             "author": "Word花子",
             "publisher": "Office出版",
             "comment": null
@@ -180,7 +180,7 @@
 +            "code": "BK-SAN-00003",
 -            "code": "BK-San-00003",
             "ISBN": "XXX-X-XXXXXX-XX-2",
-            "name": "かんたんWord時点",
+            "name": "かんたんWord辞典",
             "author": "Word花子",
             "publisher": "Office出版",
             "comment": null,
