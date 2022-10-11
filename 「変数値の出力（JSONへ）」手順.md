@@ -151,24 +151,24 @@
 テンプレートからどこが変わったかを差分で表示しています。
 ```diff
 {
-+    "genre": "参考書",
 -    "genre": "さんこうしょ",
++    "genre": "参考書",
     "getDatasAt": "2022-09-01T12:15:000Z",
     "books": [
         {
-+            "code": "BK-SAN-00001",
 -            "code": "BK-San-00001",
++            "code": "BK-SAN-00001",
             "ISBN": "XXX-X-XXXXXX-XX-0",
             "name": "xoBlosのすすめ",
             "author": "xobにゃん",
             "publisher": "xoBlos出版",
-+            "comment": "xoBlos出版の本です。",
 -            "comment": null,
++            "comment": "xoBlos出版の本です。",
 +            "description": "追加されたDescriptionです。"
         },
         {
-+            "code": "BK-SAN-00002",
 -            "code": "BK-San-00002",
++            "code": "BK-SAN-00002",
             "ISBN": "XXX-X-XXXXXX-XX-1",
             "name": "Excel入門",
             "author": "Excel太郎",
@@ -177,8 +177,8 @@
 +            "description": "追加されたDescriptionです。"
         },
         {
-+            "code": "BK-SAN-00003",
 -            "code": "BK-San-00003",
++            "code": "BK-SAN-00003",
             "ISBN": "XXX-X-XXXXXX-XX-2",
             "name": "かんたんWord辞典",
             "author": "Word花子",
@@ -187,14 +187,14 @@
 +            "description": "追加されたDescriptionです。"
         },
         {
-+            "code": "BK-SAN-00004",
 -            "code": "BK-San-00004",
++            "code": "BK-SAN-00004",
             "ISBN": "XXX-X-XXXXXX-XX-3",
             "name": "いまからできるxoBlos",
             "author": "xobにゃん",
             "publisher": "xoBlos出版",
-+            "comment": "xoBlos出版の本です。",
 -            "comment": null,
++            "comment": "xoBlos出版の本です。",
 +            "description": "追加されたDescriptionです。"
         }
     ]
