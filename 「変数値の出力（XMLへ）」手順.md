@@ -79,4 +79,141 @@
     * 配列型の作業変数を出力する時、行と列の関係を入れ替えて出力するかを指定します。
 
 # 設定の例
-    いまあるJSON出力手順のヘルプをもとにXMLバージョンに書き換えて書く。
+## テンプレート例
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <genre>さんこうしょ</genre>
+    <getDatasAt>2022-09-01T12:15:000Z</getDatasAt>
+    <books>
+        <book>
+            <code>BK-San-00001</code>
+            <ISBN>XXX-X-XXXXXX-XX-0</ISBN>
+            <name>xoBlosのすすめ</name>
+            <author>xobにゃん</author>
+            <publisher>xoBlos出版</publisher>
+            <comment></comment>
+        </book>
+        <book>
+            <code>BK-San-00002</code>
+            <ISBN>XXX-X-XXXXXX-XX-1</ISBN>
+            <name>Excel入門</name>
+            <author>Excel太郎</author>
+            <publisher>Office出版</publisher>
+            <comment></comment>
+        </book>
+        <book>
+            <code>BK-San-00003</code>
+            <ISBN>XXX-X-XXXXXX-XX-2</ISBN>
+            <name>かんたんWord辞典</name>
+            <author>Word花子</author>
+            <publisher>Office出版</publisher>
+            <comment></comment>
+        </book>
+        <book>
+            <code>BK-San-00004</code>
+            <ISBN>XXX-X-XXXXXX-XX-3</ISBN>
+            <name>いまからできるxoBlos</name>
+            <author>xobにゃん</author>
+            <publisher>xoBlos出版</publisher>
+            <comment></comment>
+        </book>
+    </books>
+</root>
+```
+
+## 出力設定例
+1. 文字列`BK-San`を`BK-SAN`に置き換える
+
+    設定名|値
+    ---|---
+    出力の方法|対象文字列を置換
+    置換対象/出力位置|`BK-San`
+    値|`BK-SAN`
+
+    ※全ての`BK-San`が置き換わります。
+
+1. `genre`の値`さんこうしょ`を`参考書`に変更する
+
+    設定名|値
+    ---|---
+    出力の方法|XPathで指定した場所に出力
+    置換対象/出力位置|`/root/genre`
+    値|`参考書`
+    対象要素の子要素を出力値で置換しますか？|はい<br>※これを指定しないと、既存の値の後ろに出力される<br>（今回で言えば`さんこうしょ参考書`となる）
+
+1. `books`配下の全ての`book`に`description`を追加
+
+    設定名|値
+    ---|---
+    出力の方法|XPathで指定した場所に出力
+    置換対象/出力位置|`/root/books/book`
+    値|任意<br>今回は<br>`<description>追加されたDescriptionです。</description>`<br>を値とする
+    値の種類|XMLの一部
+    対象要素の子要素を出力値で置換しますか？|はい
+
+1. `books`配下の`book`の`publisher`が`xoBlos出版`の`book`の`comment`の値を作業変数：`comment`にする
+
+    設定名|値
+    ---|---
+    出力の方法|XPathで指定した場所に出力
+    置換対象/出力位置|`/root/books/book[publisher='xoBlos出版']/comment`
+    値|`$(tmp:comment)`<br>※作業変数は事前に定義されていると仮定
+    追加するJSONキー名|`description`
+    対象要素の子要素を出力値で置換しますか？|はい
+
+## 出力例
+上記設定で出力されたファイルが以下です。<br>
+テンプレートからどこが変わったかを差分で表示しています。
+```diff
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+-    <genre>さんこうしょ</genre>
++    <genre>参考書</genre>
+    <getDatasAt>2022-09-01T12:15:000Z</getDatasAt>
+    <books>
+        <book>
+-            <code>BK-San-00001</code>
++            <code>BK-SAN-00001</code>
+            <ISBN>XXX-X-XXXXXX-XX-0</ISBN>
+            <name>xoBlosのすすめ</name>
+            <author>xobにゃん</author>
+            <publisher>xoBlos出版</publisher>
+-            <comment></comment>
++            <comment>xoBlos出版の本です。</comment>
++            <description>追加されたDescriptionです。</description>
+        </book>
+        <book>
+-            <code>BK-San-00002</code>
++            <code>BK-SAN-00002</code>
+            <ISBN>XXX-X-XXXXXX-XX-1</ISBN>
+            <name>Excel入門</name>
+            <author>Excel太郎</author>
+            <publisher>Office出版</publisher>
+            <comment></comment>
++            <description>追加されたDescriptionです。</description>
+        </book>
+        <book>
+-            <code>BK-San-00003</code>
++            <code>BK-SAN-00003</code>
+            <ISBN>XXX-X-XXXXXX-XX-2</ISBN>
+            <name>かんたんWord辞典</name>
+            <author>Word花子</author>
+            <publisher>Office出版</publisher>
+            <comment></comment>
++            <description>追加されたDescriptionです。</description>
+        </book>
+        <book>
+-            <code>BK-San-00004</code>
++            <code>BK-SAN-00004</code>
+            <ISBN>XXX-X-XXXXXX-XX-3</ISBN>
+            <name>いまからできるxoBlos</name>
+            <author>xobにゃん</author>
+            <publisher>xoBlos出版</publisher>
+-            <comment></comment>
++            <comment>xoBlos出版の本です。</comment>
++            <description>追加されたDescriptionです。</description>
+        </book>
+    </books>
+</root>
+```

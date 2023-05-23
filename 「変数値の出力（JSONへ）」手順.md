@@ -144,7 +144,6 @@
     置換対象/出力位置|`$.books[?(@.publisher=='xoBlos出版')].comment`
     値|`$(tmp:comment)`<br>※作業変数は事前に定義されていると仮定
     値のデータ型|文字列
-    追加するJSONキー名|`description`
 
 ## 出力例
 上記設定で出力されたファイルが以下です。<br>
