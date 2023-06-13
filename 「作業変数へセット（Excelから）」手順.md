@@ -108,3 +108,258 @@
 #### アクセス制御
 * private にする
     * この業務を別の業務から実行した際に、この変数を参照しない場合は「はい」を設定します。
+
+# 入力例
+## テンプレート例
+
+
+テンプレートでは以下のセルに名前設定を行っている。
+シート|セル|名前
+---|---|---
+表紙|C2|タイトル
+表紙|C3|作成日
+BOOKS|B3:G8|本一覧
+
+
+## 入力設定例
+1. タイトルセルの`さんこうしょ`を`参考書`に変更して変数に設定する。
+    設定名|値
+    ---|---
+    作業変数の名前|`EXCEL_INPUT_TITLE`
+    シート名（パターン）|`表紙`
+    取得元アドレスの指定|`C2`
+    検索パターン|`さんこうしょ`
+    置換後文字列|`参考書`
+
+1. 作成日セルの値を変数に設定する。
+    設定名|値
+    ---|---
+    作業変数の名前|`EXCEL_INPUT_DATE`
+    シート名（パターン）|`表紙`
+    取得元アドレスの指定|`作成日`
+
+1. 本一覧の情報を1行分指定して変数に設定する。
+    設定名|値
+    ---|---
+    作業変数の名前|`EXCEL_INPUT_BOOKDATA`
+    シート名（パターン）|`BOOKS`
+    取得元アドレスの指定|`B3:G3`
+
+1. 本一覧の情報を全て変数に設定する。
+    設定名|値
+    ---|---
+    作業変数の名前|`EXCEL_INPUT_BOOKLIST`
+    シート名（パターン）|`BOOKS`
+    取得元アドレスの指定|`本一覧`
+
+1. 本一覧の情報の中に`xob`が含まれるセル以外を`-`にして変数に設定する。
+    設定名|値
+    ---|---
+    作業変数の名前|`EXCEL_INPUT_BOOKFILTER`
+    シート名（パターン）|`BOOKS`
+    取得元アドレスの指定|`本一覧`
+    値の検証条件(Excel式)|`FIND("XOB", UPPER("#")) >= 1`
+    検証エラー時の動作|エラーを無視してデフォルト値をセットする
+    検証エラー時のデフォルト値|`-`
+
+## 変数設定例
+上記設定で入力された変数が以下です。
+
+<table role="table">
+<thead>
+<tr>
+<th>変数名</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+<td>EXCEL_INPUT_TITLE</td>
+<td>参考書</td>
+</tr>
+
+<tr>
+<td>EXCEL_INPUT_DATE</td>
+<td>2022/09/01 12:15:00</td>
+</tr>
+
+<tr>
+<td>EXCEL_INPUT_BOOKDATA</td>
+<td>
+    <table role="table">
+    <thead>
+    <tr>
+    <td>
+    <th>1</th>
+    <th>2</th>
+    <th>3</th>
+    <th>4</th>
+    <th>5</th>
+    <th>6</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th>1</th>
+    <td>BK-San-00001</td>
+    <td>XXX-X-XXXXXX-XX-0</td>
+    <td>xoBlosのすすめ</td>
+    <td>xobにゃん</td>
+    <td>xoBlos出版</td>
+    <td></td>
+    </tr>
+    </tbody></table>
+</td>
+</tr>
+
+<tr>
+<td>EXCEL_INPUT_BOOKLIST</td>
+<td>
+    <table role="table">
+    <thead>
+    <tr>
+    <td>
+    <th>1</th>
+    <th>2</th>
+    <th>3</th>
+    <th>4</th>
+    <th>5</th>
+    <th>6</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th>1</th>
+    <td>BK-San-00001</td>
+    <td>XXX-X-XXXXXX-XX-0</td>
+    <td>xoBlosのすすめ</td>
+    <td>xobにゃん</td>
+    <td>xoBlos出版</td>
+    <td></td>
+    </tr>
+    <tr>
+    <th>2</th>
+    <td>BK-San-00002</td>
+    <td>XXX-X-XXXXXX-XX-1</td>
+    <td>Excel入門</td>
+    <td>Excel太郎</td>
+    <td>Office出版</td>
+    <td></td>
+    </tr>
+    <tr>
+    <th>3</th>
+    <td>BK-San-00003</td>
+    <td>XXX-X-XXXXXX-XX-2</td>
+    <td>かんたんWord辞典</td>
+    <td>Word花子</td>
+    <td>Office出版</td>
+    <td></td>
+    </tr>
+    <tr>
+    <th>4</th>
+    <td>BK-San-00004</td>
+    <td>XXX-X-XXXXXX-XX-3</td>
+    <td>いまからできるxoBlos</td>
+    <td>xobにゃん</td>
+    <td>xoBlos出版</td>
+    <td></td>
+    </tr>
+    <tr>
+    <th>5</th>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    </tr>
+    <tr>
+    <th>6</th>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    </tr>
+    </tbody></table>
+</td>
+</tr>
+
+<tr>
+<td>EXCEL_INPUT_BOOKFILTER</td>
+<td>
+    <table role="table">
+    <thead>
+    <tr>
+    <td>
+    <th>1</th>
+    <th>2</th>
+    <th>3</th>
+    <th>4</th>
+    <th>5</th>
+    <th>6</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th>1</th>
+    <td>-</td>
+    <td>-</td>
+    <td>xoBlosのすすめ</td>
+    <td>xobにゃん</td>
+    <td>xoBlos出版</td>
+    <td>-</td>
+    </tr>
+    <tr>
+    <th>2</th>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    </tr>
+    <tr>
+    <th>3</th>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    </tr>
+    <tr>
+    <th>4</th>
+    <td>-</td>
+    <td>-</td>
+    <td>いまからできるxoBlos</td>
+    <td>xobにゃん</td>
+    <td>xoBlos出版</td>
+    <td>-</td>
+    </tr>
+    <tr>
+    <th>5</th>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    </tr>
+    <tr>
+    <th>6</th>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    </tr>
+    </tbody></table>
+</td>
+</tr>
+
+</tbody>
+</table>
