@@ -112,8 +112,8 @@
 # 入力例
 ## テンプレート例
 
-![image](https://github.com/xoblosdoc/designerhelp/assets/114400910/518d7784-d449-4a2e-ab5a-f9efe5559003)
-![image](https://github.com/xoblosdoc/designerhelp/assets/114400910/443da347-88c6-4735-809c-0e24e3dfc3a9)
+<img src="https://user-images.githubusercontent.com/114400910/245412469-518d7784-d449-4a2e-ab5a-f9efe5559003.png" alt="テンプレート１" width="45%" />
+<img src="https://user-images.githubusercontent.com/114400910/245412514-443da347-88c6-4735-809c-0e24e3dfc3a9.png" alt="テンプレート２">
 
 テンプレートでは以下のセルに名前設定を行っている。
 シート|セル|名前
@@ -122,8 +122,8 @@
 表紙|C3|作成日
 BOOKS|B3:G8|本一覧
 
-![image](https://github.com/xoblosdoc/designerhelp/assets/114400910/26cf0e88-f810-4118-9b3a-b850e650c496)
-![image](https://github.com/xoblosdoc/designerhelp/assets/114400910/6ddeed96-18f3-467d-a012-d059d3c6e1a1)
+<img src="https://user-images.githubusercontent.com/114400910/245412609-26cf0e88-f810-4118-9b3a-b850e650c496.png" alt="テンプレート３" width="45%">
+<img src="https://user-images.githubusercontent.com/114400910/245412978-6ddeed96-18f3-467d-a012-d059d3c6e1a1.png" alt="テンプレート４">
 
 ## 入力設定例
 1. タイトルセルの`さんこうしょ`を`参考書`に変更して変数に設定する。
